@@ -1,0 +1,21 @@
+services:
+  db:
+    image: postgis/postgis:17-3.5
+    container_name: cogis-postgres17-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${COGIS_PG_USER:-cogis}
+      POSTGRES_PASSWORD: ${COGIS_PG_PASSWORD:-pass}
+      POSTGRES_DB: ${COGIS_PG_DB:-cogis_db}
+      COGIS_DUMP_PATH: ${COGIS_DUMP_PATH:-/cogis/dump/cogis-stim-06-05}
+      COGIS_SAMPLE_ROWS: ${COGIS_SAMPLE_ROWS:-10}
+    ports:
+      - "${COGIS_PG_PORT:-5433}:5432"
+    volumes:
+      - cogis_pg17_data:/var/lib/postgresql/data
+      - ./docker-entrypoint-initdb.d:/docker-entrypoint-initdb.d:ro
+      - ./dump:/cogis/dump:ro
+
+volumes:
+  cogis_pg17_data:
+

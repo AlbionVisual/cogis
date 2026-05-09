@@ -1,0 +1,7 @@
+dump/
+*.sql
+*.sql.gz
+*.Identifier
+*.Zone.Identifier
+pgdata/
+
